@@ -54,7 +54,7 @@ export function AboutPage() {
       {/* 4 · Principals */}
       <section className="sec bg-bg2">
         <div className="wrap">
-          <Words className="mb-10 max-w-[16ch] text-[clamp(2.4rem,5vw,4.5rem)] lg:mb-14">Principal Architects of Our Firm</Words>
+          <Words className="mb-10 max-w-[16ch] lg:max-w-none text-[clamp(2.4rem,5vw,4.5rem)] lg:mb-14">Principal Architects of Our Firm</Words>
           <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
             {TEAM.map((t, i) => (
               <Reveal key={t.n} delay={i * 0.1} className="h-full">

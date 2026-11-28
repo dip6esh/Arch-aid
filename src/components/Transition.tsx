@@ -227,7 +227,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
         <div ref={label} className="absolute inset-0 grid place-items-center px-6 text-center text-cream opacity-0">
           <div>
             {view.eyebrow && <p className="mb-4 text-[0.72rem] font-bold uppercase tracking-[.25em] text-acc">{view.eyebrow}</p>}
-            <p className="mx-auto max-w-[16ch] font-serif text-[clamp(2.6rem,8vw,6.5rem)] leading-[1]">{view.title}</p>
+            <p className="mx-auto max-w-[16ch] lg:max-w-none font-serif text-[clamp(2.6rem,8vw,6.5rem)] leading-[1]">{view.title}</p>
           </div>
         </div>
       </div>

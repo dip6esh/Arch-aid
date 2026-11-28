@@ -3,21 +3,19 @@ import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ALL_CATEGORY, PROJECTS, PROJECT_CATEGORIES, coverOf, type Project } from "@/lib/content";
+import { coverOf, type Project } from "@/lib/content";
 import { EASE, Reveal } from "./Reveal";
 import { isPlainClick, useGo, warm } from "./Transition";
 import { Arrow } from "./Arrow";
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
-const TABS = [ALL_CATEGORY, ...PROJECT_CATEGORIES];
-const countOf = (c: string) => (c === ALL_CATEGORY ? PROJECTS.length : PROJECTS.filter((p) => p.cat === c).length);
 
 /**
  * Every project as a text index, built the same way as the Celebrity Clients index:
- * sticky filter chips with counts, then a numbered list. Hover a row (mouse) for a small tilted photo beside the pointer;
+ * a numbered list (the category filter lives once, at the top of the page, and stays pinned while you scroll). Hover a row (mouse) for a small tilted photo beside the pointer;
  * click or tap to open that project (the picture grows out of the preview when it is showing).
  */
-export function ProjectIndex({ list, cat, onCat }: { list: Project[]; cat: string; onCat: (c: string) => void }) {
+export function ProjectIndex({ list }: { list: Project[] }) {
   const goTo = useGo();
   const [hover, setHover] = useState<number | null>(null);
   const [canHover, setCanHover] = useState(false); // phones and tablets never show the preview, so they should not download hidden photos
@@ -47,17 +45,6 @@ export function ProjectIndex({ list, cat, onCat }: { list: Project[]; cat: strin
 
   return (
     <div className="mt-[clamp(3.5rem,8vw,7rem)] text-left">
-      <div className="sticky top-[calc(76px+env(safe-area-inset-top))] z-20 border-y border-line bg-bg2/85 backdrop-blur-xl">
-        <div className="wrap flex gap-2 overflow-x-auto py-3 [scrollbar-width:none]" role="group" aria-label="Filter projects">
-          {TABS.map((c) => (
-            <button key={c} type="button" onClick={() => onCat(c)} aria-pressed={cat === c}
-              className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-300 ${cat === c ? "border-ink bg-ink text-bg" : "border-line hover:border-acc hover:text-acc"}`}>
-              {c} <sup className="ml-0.5 text-[0.65rem] opacity-60">{countOf(c)}</sup>
-            </button>
-          ))}
-        </div>
-      </div>
-
       <div className="wrap pt-4 sm:pt-8">
         <Reveal>
           <p className="pb-2 text-xs font-bold tabular-nums text-mute">{String(list.length).padStart(2, "0")} projects</p>

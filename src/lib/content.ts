@@ -109,6 +109,10 @@ export const TEAM = [
 
 export const STATS = [["52+", "Combined years of practice"], ["3", "Disciplines under one roof"], ["1", "Team from concept to site"]] as const;
 export const PROJECT_TYPES = ["Residential", "Hospitality", "Corporate & Commercial", "Retail & Showrooms", "Specialised Interiors", "Architecture", "Landscape"] as const;
+/** Optional "a few details" on the enquiry form: one-tap choices, shared by the form and the API so they can never disagree. */
+export const ENQUIRY_STAGES = ["Just exploring", "Property or site is ready", "Ready to start work"] as const;
+export const ENQUIRY_TIMELINES = ["Within 3 months", "3–6 months", "After 6 months"] as const;
+export const ENQUIRY_SLOTS = ["Morning", "Afternoon", "Evening"] as const;
 export const NAV = [["Home", "/"], ["About", "/about"], ["Services", "/services"], ["Projects", "/projects"], ["Process", "/process"], ["Celebrity Clients", "/celebrity-clients"], ["Contact", "/contact"]] as const;
 export const img = (k: string) => (k.startsWith("/") ? k : `/images/${k}.webp`);
 /** The picture that stands for a project: its first album photo. */

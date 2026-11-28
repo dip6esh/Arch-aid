@@ -73,3 +73,45 @@ html[data-theme-switching] *, html[data-theme-switching] *::before, html[data-th
 
 /* Keep the scrollbar's space reserved even when scrolling is locked (viewer, menu, preloader), so the page never shifts sideways when it comes back */
 html { scrollbar-gutter: stable; }
+
+/* Hero progress: a "liquid" gold fill. The gradient slowly flows along the bar so it reads as moving liquid, not a flat stripe. */
+.liquid { background: linear-gradient(90deg, #cf922f, #f4cd7c, #d99b36, #f4cd7c, #cf922f) 0 0 / 200% 100%; animation: liquid-flow 2.6s linear infinite; }
+.liquid-v { background: linear-gradient(180deg, #cf922f, #f4cd7c, #d99b36, #f4cd7c, #cf922f) 0 0 / 100% 200%; animation: liquid-flow-v 2.6s linear infinite; }
+@keyframes liquid-flow { to { background-position: -200% 0; } }
+@keyframes liquid-flow-v { to { background-position: 0 -200%; } }
+@media (prefers-reduced-motion: reduce) { .liquid, .liquid-v { animation: none; } }
+
+/* ---- Enquiry dialog: entrance / exit and a slim, themed scrollbar ---- */
+dialog.enq[open] { animation: enq-in .55s cubic-bezier(.22, 1, .36, 1) both; }
+dialog.enq[open]::backdrop { animation: enq-fade-in .45s ease both; }
+dialog.enq[open][data-closing] { animation: enq-out .28s cubic-bezier(.5, 0, .75, 0) both; }
+dialog.enq[open][data-closing]::backdrop { animation: enq-fade-out .28s ease both; }
+@keyframes enq-in { from { opacity: 0; transform: translateY(44px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes enq-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(26px) scale(.97); } }
+@keyframes enq-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes enq-fade-out { from { opacity: 1; } to { opacity: 0; } }
+/* the heading, intro and form rise in one after another (and again when the form is swapped for the thank-you) */
+/* fill-mode "backwards" (not "both"): once an item has risen it is left as plain content. A lingering fill kept every item a transparent layer on top of the × button and swallowed its clicks. */
+dialog.enq[open] .enq-body > * { animation: enq-rise .7s cubic-bezier(.22, 1, .36, 1) backwards; }
+dialog.enq[open] .enq-body > :nth-child(2) { animation-delay: .12s; }
+dialog.enq[open] .enq-body > :nth-child(3) { animation-delay: .18s; }
+dialog.enq[open] .enq-body > :nth-child(4) { animation-delay: .25s; }
+@keyframes enq-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+.enq-scroll { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 28%, transparent) transparent; }
+.enq-scroll::-webkit-scrollbar { width: 14px; }
+.enq-scroll::-webkit-scrollbar-track { background: transparent; margin-block: 1.75rem; } /* keeps the bar clear of the rounded corners */
+.enq-scroll::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ink) 28%, transparent); border: 5px solid transparent; background-clip: padding-box; border-radius: 999px; }
+.enq-scroll::-webkit-scrollbar-thumb:hover { background: var(--acc); background-clip: padding-box; }
+@media (prefers-reduced-motion: reduce) { dialog.enq[open], dialog.enq[open]::backdrop, dialog.enq[open] .enq-body > * { animation: none !important; } }
+
+/* Generic smooth expand/collapse used all over the enquiry form (details section, "Other" boxes, conditional questions, errors). grid-template-rows 0fr -> 1fr animates to the content's real height. */
+.xp { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .6s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .6s; }
+.xp[data-open="1"] { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .6s cubic-bezier(.22, 1, .36, 1), visibility 0s; }
+.xp > div { min-height: 0; overflow: hidden; padding: 6px; margin: -6px; /* room for the fields' focus glow, which overflow:hidden would otherwise clip */ opacity: 0; transform: translateY(-10px); transition: opacity .3s ease, transform .5s cubic-bezier(.22, 1, .36, 1); }
+.xp[data-open="1"] > div { opacity: 1; transform: none; transition: opacity .55s ease .12s, transform .6s cubic-bezier(.22, 1, .36, 1) .08s; }
+@media (prefers-reduced-motion: reduce) { .xp, .xp > div { transition: none !important; } }
+
+/* Enquiry fields: no browser focus box. A gold border + soft glow instead, and tidy autofill colours. */
+.enq-field:focus, .enq-field:focus-visible { outline: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 22%, transparent); }
+.enq-field:-webkit-autofill, .enq-field:-webkit-autofill:focus { -webkit-text-fill-color: var(--ink); box-shadow: 0 0 0 1000px var(--bg2) inset; caret-color: var(--ink); transition: background-color 9999s ease-in-out 0s; }

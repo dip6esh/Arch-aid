@@ -120,7 +120,7 @@ export function MoreProjects({ projects }: { projects: Project[] }) {
       <div className="wrap flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
         <div>
           <Reveal><p className="eyebrow mb-4">More projects</p></Reveal>
-          <Words className="max-w-[14ch] text-[clamp(2.4rem,5.5vw,4.5rem)] leading-[1]">Keep exploring.</Words>
+          <Words className="max-w-[14ch] lg:max-w-none text-[clamp(2.4rem,5.5vw,4.5rem)] leading-[1]">Keep exploring.</Words>
         </div>
       </div>
 

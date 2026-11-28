@@ -55,7 +55,7 @@ export function ProjectPage({ project: p, more }: { project: Project; more: Proj
           </Reveal>
 
           <Reveal><p className="eyebrow mb-5 mt-10 sm:mt-14">{p.cat}</p></Reveal>
-          <Words as="h1" className="max-w-[16ch] text-[clamp(2.8rem,7.5vw,6.5rem)] leading-[.98]">{p.name}</Words>
+          <Words as="h1" className="max-w-[16ch] lg:max-w-none text-[clamp(2.8rem,7.5vw,6.5rem)] leading-[.98]">{p.name}</Words>
 
           {/* meta on the left, actions on the right; one hairline above, same baseline */}
           <Reveal>

@@ -51,7 +51,7 @@ export function ServicesPage() {
             <div className="grid gap-5 lg:grid-cols-12 lg:gap-x-16">
               <div className="lg:col-span-5">
                 <Reveal><p className="mb-4 font-serif text-2xl leading-none text-acc">{pad(i)}</p></Reveal>
-                <Words className="max-w-[12ch] text-[clamp(2.4rem,4.6vw,4.25rem)]">{s.title}</Words>
+                <Words className="max-w-[12ch] lg:max-w-none text-[clamp(2.4rem,4.6vw,4.25rem)]">{s.title}</Words>
               </div>
               <Reveal className="lg:col-span-7 lg:pt-10"><p className={`${BODY} max-w-[42rem]`}>{s.text}</p></Reveal>
             </div>

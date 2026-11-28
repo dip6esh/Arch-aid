@@ -245,7 +245,6 @@ export function Viewer({ items, index, onChange, origin = null, start = 0, page 
                 <p className="mt-0.5 truncate text-xs text-white/65 sm:text-sm">
                   {p.cat}{p.loc ? `, ${p.loc}` : ""}
                   {page && <Link href={`/projects/${p.slug}`} className="sm:hidden"> · <span className="underline underline-offset-2">Project page</span></Link>}
-                  {pics.length > 1 && <span className="hidden sm:inline"> · arrow keys · click photo to hide</span>}
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-2">

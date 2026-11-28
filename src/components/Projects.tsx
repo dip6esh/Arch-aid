@@ -11,21 +11,22 @@ import { Arrow } from "./Arrow";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Category filter, styled as "ALL PROJECT / RESIDENCE / CORPORATE …" */
-function CategoryTabs({ value, onChange, className = "" }: { value: string; onChange: (c: string) => void; className?: string }) {
-  const tabs = [ALL_CATEGORY, ...PROJECT_CATEGORIES];
+const TABS = [ALL_CATEGORY, ...PROJECT_CATEGORIES];
+const countOf = (c: string) => (c === ALL_CATEGORY ? PROJECTS.length : PROJECTS.filter((p) => p.cat === c).length);
+
+/** The one category filter on the Projects page. Pinned just under the menu bar, so it stays in view for the whole gallery and list. */
+function FilterBar({ value, onChange }: { value: string; onChange: (c: string) => void }) {
   return (
-    <nav aria-label="Project categories" className={className}>
-      <ul className="flex items-center gap-x-4 whitespace-nowrap text-[0.72rem] font-bold uppercase tracking-[0.16em] sm:gap-x-6 sm:text-[0.8rem]">
-        {tabs.map((c, i) => (
-          <li key={c} className="flex items-center gap-x-4 sm:gap-x-6">
-            {i > 0 && <span aria-hidden className="text-mute/60">/</span>}
-            <button type="button" aria-pressed={c === value} onClick={() => onChange(c)}
-              className={`py-2 transition-colors ${c === value ? "text-acc" : "text-ink hover:text-acc"}`}>{c}</button>
-          </li>
+    <div className="sticky top-[calc(76px+env(safe-area-inset-top))] z-20 mt-8 border-y border-line bg-bg2/85 backdrop-blur-xl">
+      <div className="wrap flex gap-2 overflow-x-auto py-3 [scrollbar-width:none] sm:justify-center" role="group" aria-label="Filter projects">
+        {TABS.map((c) => (
+          <button key={c} type="button" onClick={() => onChange(c)} aria-pressed={value === c}
+            className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-300 ${value === c ? "border-ink bg-ink text-bg" : "border-line hover:border-acc hover:text-acc"}`}>
+            {c} <sup className="ml-0.5 text-[0.65rem] opacity-60">{countOf(c)}</sup>
+          </button>
         ))}
-      </ul>
-    </nav>
+      </div>
+    </div>
   );
 }
 
@@ -56,16 +57,15 @@ export function Projects({ featured = false }: { featured?: boolean }) {
     <section id="projects" className={`overflow-x-clip bg-bg2 ${featured ? "py-[clamp(3.5rem,8vw,7rem)]" : "pb-[clamp(3.5rem,8vw,7rem)] pt-[calc(76px+2.5rem)]"}`}>
       <div className="wrap text-center">
         <Reveal><p className="eyebrow mb-5">Selected work</p></Reveal>
-        <Words className="mx-auto max-w-[16ch] text-[clamp(2.6rem,7vw,5.5rem)] leading-[1]">Spaces we’ve brought to life.</Words>
-        <Reveal><p className="mx-auto mt-5 max-w-md text-mute">Drag to turn the wall, then tap a space to step inside.</p></Reveal>
-        {!featured && <CategoryTabs value={cat} onChange={pick} className="mt-7 flex justify-start overflow-x-auto [scrollbar-width:none] sm:justify-center [&::-webkit-scrollbar]:hidden" />}
+        <Words className="mx-auto max-w-[16ch] lg:max-w-none text-[clamp(2.6rem,7vw,5.5rem)] leading-[1]">Spaces we’ve brought to life.</Words>
       </div>
+      {!featured && <FilterBar value={cat} onChange={pick} />}
 
       {list.length === 0 ? (
         <p className="wrap mt-10 text-center font-serif text-2xl text-mute">Albums for {cat} are coming soon.</p>
       ) : (
         <>
-          <div className="mt-4 sm:mt-6">
+          <div className="mt-6 sm:mt-10">
             <CurvedGallery key={cat} items={items} landscape onActive={setActive} rollRef={roll} originRef={origin} onOpen={openProject} />
           </div>
           <div className="wrap mt-3 min-h-[8.5rem] text-center">
@@ -83,7 +83,7 @@ export function Projects({ featured = false }: { featured?: boolean }) {
         </>
       )}
 
-      {!featured && list.length > 0 && <ProjectIndex list={list} cat={cat} onCat={pick} />}
+      {!featured && list.length > 0 && <ProjectIndex list={list} />}
 
       <div className="wrap mt-4 flex flex-wrap justify-center gap-3">
         {featured && <TLink href="/projects" via={{ mode: "curtain", title: "Projects" }} className="btn w-64 justify-between border border-line text-ink hover:border-acc hover:text-acc">View All Projects <span className="btn-dot bg-bg2"><Arrow /></span></TLink>}

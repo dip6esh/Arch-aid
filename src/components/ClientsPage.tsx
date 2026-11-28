@@ -30,7 +30,6 @@ function Ribbon({ active, onActive, rollRef }: { active: number; onActive: (i: n
           <p className="mt-2 text-sm text-mute">{role}</p>
         </div>
       </div>
-      <p aria-hidden className="mt-2 text-center text-[0.7rem] font-bold uppercase tracking-[0.25em] text-mute">Drag · tap a portrait</p>
     </div>
   );
 }
@@ -107,7 +106,7 @@ export function ClientsPage() {
           style={{ background: "radial-gradient(55% 50% at 50% 55%, color-mix(in srgb, var(--acc) 22%, transparent), transparent 72%)" }} />
         <div className="wrap relative text-center">
           <span className="eyebrow">Trusted by</span>
-          <Words as="h1" className="mx-auto mt-4 max-w-[14ch] text-[clamp(2.75rem,8vw,7rem)] leading-[0.98]">Celebrity Clients</Words>
+          <Words as="h1" className="mx-auto mt-4 max-w-[14ch] lg:max-w-none text-[clamp(2.75rem,8vw,7rem)] leading-[0.98]">Celebrity Clients</Words>
           <Reveal><p className="mx-auto mt-5 max-w-md text-mute">Film personalities, public figures and leaders who have trusted ARCH-AID with their spaces.</p></Reveal>
         </div>
         <div className="relative mt-2 sm:mt-4"><Ribbon active={active} onActive={setActive} rollRef={roll} /></div>

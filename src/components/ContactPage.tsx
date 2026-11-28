@@ -108,7 +108,7 @@ export function ContactPage() {
         <div className="wrap grid items-end gap-8 lg:grid-cols-12 lg:gap-x-16">
           <div className="lg:col-span-8">
             <Reveal><p className="eyebrow mb-4">Start a conversation</p></Reveal>
-            <Words className="max-w-[18ch] text-[clamp(2.4rem,5vw,4.5rem)]">Let’s talk about your space.</Words>
+            <Words className="max-w-[18ch] lg:max-w-none text-[clamp(2.4rem,5vw,4.5rem)]">Let’s talk about your space.</Words>
           </div>
           <Reveal className="lg:col-span-4 lg:justify-self-end">
             <Magnetic><button onClick={enquire} className="btn btn-solid">Send an Enquiry <span className="btn-dot"><Arrow /></span></button></Magnetic>
